@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Patrick+Hand&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --paper: #fffdf1;
+  --pink: #e9a2a6;
+  --pink-dark: #c97883;
+  --ink: #373638;
+  --blue: #8ebbd2;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Quicksand', sans-serif;
+}
+.stars, .stars::before, .stars::after {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.stars {
+  z-index: 0;
+  background-image:
+    radial-gradient(circle, #e8a2a7 0 3px, transparent 3.5px),
+    radial-gradient(circle, #8ebbd2 0 3px, transparent 3.5px),
+    radial-gradient(circle, #eacb72 0 3px, transparent 3.5px),
+    radial-gradient(circle, #b6c98b 0 3px, transparent 3.5px);
+  background-size: 190px 170px, 230px 210px, 270px 230px, 310px 280px;
+  background-position: 18px 35px, 90px 110px, 160px 25px, 45px 190px;
+  animation: drift 28s linear infinite;
+}
+.stars::before {
+  content: "✦  ✧     ✦       ✧   ✦      ✧";
+  color: #e4bd65;
+  font-size: 18px;
+  line-height: 105px;
+  letter-spacing: 30px;
+  white-space: pre-wrap;
+  opacity: .65;
+  animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+.stars::after {
+  content: "✧       ✦     ✧       ✦    ✧";
+  color: #91b9cf;
+  font-size: 15px;
+  line-height: 145px;
+  letter-spacing: 34px;
+  white-space: pre-wrap;
+  opacity: .6;
+  animation: twinkle 3s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift { to { background-position: 208px 205px, -140px 320px, 430px -205px, -265px 470px; } }
+@keyframes twinkle { from { opacity: .25; transform: translateY(0); } to { opacity: .8; transform: translateY(5px); } }
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+}
+.screen {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+.screen.active { display: block; animation: popIn .75s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.profile-wrap {
+  width: 88px; height: 88px; margin: 0 auto 17px;
+  padding: 4px; border: 2px solid #e8b0b6; border-radius: 50%;
+  background: #fff; box-shadow: 0 5px 18px #b77d7d25;
+  animation: float 3s ease-in-out infinite;
+}
+.profile { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+@keyframes float { 50% { transform: translateY(-7px) rotate(3deg); } }
+.small-title, .card-kicker {
+  color: #9a7376; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+}
+h1 {
+  margin: 14px 0 25px; font: 700 clamp(42px, 10vw, 58px)/1.04 'Playfair Display', serif;
+  color: #444044;
+}
+h1 span { color: var(--pink-dark); }
+.pill-button, .answer, .restart {
+  border: 1px solid #d9a3a5; border-radius: 999px; padding: 8px 20px;
+  background: #fffaf1; color: #4a4142; font: 600 13px 'Quicksand', sans-serif;
+  cursor: pointer; box-shadow: 0 3px 0 #e7c5bd; transition: .2s ease;
+}
+.pill-button:hover, .answer:hover, .restart:hover { transform: translateY(-3px); background: #fbe4e3; }
+.typed {
+  min-height: 55px; max-width: 390px; margin: 0 auto 10px;
+  font: 600 20px/1.5 'Patrick Hand', cursive; letter-spacing: 1px;
+}
+.character-area { position: relative; width: min(270px, 75vw); margin: 5px auto 15px; }
+.main-character {
+  display: block; width: 100%; height: 230px; object-fit: contain;
+  filter: drop-shadow(0 7px 5px #6e5a4a18);
+  animation: characterBounce 2.6s ease-in-out infinite;
+}
+@keyframes characterBounce { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+.sparkle { position: absolute; color: #e6bd62; font-size: 25px; animation: twinkle 1.5s infinite alternate; }
+.s1 { left: 3px; top: 28px; }.s2 { right: 0; bottom: 32px; color: #91b9cf; }
+.answers { display: flex; justify-content: center; align-items: center; gap: 13px; }
+.answer { font-size: 12px; padding: 7px 17px; }
+.yes { background: #fff3e9; }.no { background: #f5f5ee; }
+.tiny-note { min-height: 18px; margin-top: 12px; color: #b27e82; font: 14px 'Patrick Hand', cursive; }
+
+.mini-card {
+  position: relative; width: min(270px, 80vw); min-height: 285px;
+  margin: 0 auto; padding: 25px 20px 22px;
+  background: #f2c5c2; border: 1px solid #dba5a3; border-radius: 13px;
+  box-shadow: 0 9px 0 #e6b6b2, 0 16px 30px #8b66651c;
+  animation: cardFloat 3s ease-in-out infinite;
+}
+@keyframes cardFloat { 50% { transform: translateY(-6px) rotate(.5deg); } }
+.peek-character {
+  position: absolute; top: -21px; left: 50%; transform: translateX(-50%);
+  width: 54px; height: 30px; border-radius: 35px 35px 0 0;
+  background: #fff4eb; color: #c97883; font-size: 22px; line-height: 30px;
+}
+.gift-character { display: block; height: 125px; width: 100%; object-fit: contain; margin: 10px auto 5px; border-radius: 8px; }
+.card-caption { font: 17px 'Patrick Hand', cursive; margin: 8px 0 17px; }
+.card-kicker { font-size: 10px; }
+
+.letter-card {
+  position: relative; width: min(460px, 100%); min-height: 340px; margin: 0 auto;
+  padding: 35px 24px 20px; border-radius: 14px; border: 1px solid #dba5a3;
+  background: #f3c7c3; box-shadow: 0 9px 0 #e6b6b2, 0 17px 35px #8b66651c;
+  overflow: hidden;
+}
+.letter-content { position: relative; z-index: 2; max-width: 290px; margin: 0 auto; }
+.letter-content h2 { margin: 12px 0 16px; font: 700 29px 'Playfair Display', serif; color: #80545b; }
+.editable-text { font: 17px/1.55 'Patrick Hand', cursive; color: #57484a; }
+.signature { margin-top: 17px; text-align: right; font: italic 15px 'Patrick Hand', cursive; color: #80545b; }
+.corner-photo { position: absolute; z-index: 1; width: 92px; height: 92px; object-fit: cover; border-radius: 50%; border: 4px solid #fff4eb; box-shadow: 0 4px 12px #76585a2a; }
+.left-photo { left: -18px; bottom: 18px; transform: rotate(-12deg); }
+.right-photo { right: -18px; top: 20px; transform: rotate(12deg); }
+.bottom-photos { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+.bottom-photos img { width: 53px; height: 53px; object-fit: cover; border-radius: 50%; border: 3px solid #fff4eb; }
+.restart { margin-top: 25px; }
+
+@media (max-width: 420px) {
+  .stage { padding: 22px 16px; }
+  .main-character { height: 205px; }
+  .letter-card { padding: 30px 16px 18px; }
+  .corner-photo { width: 72px; height: 72px; }
+  .letter-content { max-width: 255px; }
+}

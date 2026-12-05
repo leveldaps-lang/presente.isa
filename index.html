@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma surpresa para você ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="stage">
+
+    <!-- TELA DE ABERTURA: foto dela aparece somente aqui -->
+    <section class="screen active" id="intro">
+      <div class="profile-wrap">
+        <img class="profile" src="assets/foto-amiga.webp" alt="Foto especial">
+      </div>
+      <p class="small-title">♡ um presentinho feito para você ♡</p>
+      <h1>Tenho uma<br><span>surpresa!</span></h1>
+      <button class="pill-button" id="startBtn">começar ♡</button>
+    </section>
+
+    <!-- TELA INTERATIVA NO ESTILO DO VÍDEO -->
+    <section class="screen" id="question">
+      <p class="typed" id="questionText"></p>
+      <div class="character-area">
+        <span class="sparkle s1">✦</span>
+        <img class="main-character" src="assets/itadori-3.webp" alt="Itadori">
+        <span class="sparkle s2">✧</span>
+      </div>
+      <div class="answers">
+        <button class="answer yes" id="yesBtn">yes! ♡</button>
+        <button class="answer no" id="noBtn">no thanks</button>
+      </div>
+      <p class="tiny-note" id="littleNote"></p>
+    </section>
+
+    <!-- CARTÃO PEQUENO -->
+    <section class="screen" id="gift">
+      <div class="mini-card">
+        <div class="peek-character">♡</div>
+        <p class="card-kicker">uma surpresa para você</p>
+        <img class="gift-character" src="assets/itadori-2.webp" alt="Itadori sorrindo">
+        <p class="card-caption">Preparei algo especial!</p>
+        <button class="pill-button" id="openLetterBtn">my wishes ♡</button>
+      </div>
+    </section>
+
+    <!-- CARTA FINAL -->
+    <section class="screen" id="letter">
+      <div class="letter-card">
+        <img class="corner-photo left-photo" src="assets/itadori-1.webp" alt="Itadori">
+        <img class="corner-photo right-photo" src="assets/itadori-4.webp" alt="Itadori">
+        <div class="letter-content">
+          <p class="card-kicker">♡ uma cartinha para você ♡</p>
+          <h2>Happy Birthday!</h2>
+          <p class="editable-text">
+            ESCREVA AQUI SUA MENSAGEM.<br>
+            Você pode apagar este texto e colocar sua própria cartinha.
+          </p>
+          <div class="signature">com carinho, ♡</div>
+        </div>
+        <div class="bottom-photos">
+          <img src="assets/itadori-2.webp" alt="Itadori">
+          <img src="assets/itadori-3.webp" alt="Itadori">
+        </div>
+      </div>
+      <button class="restart" id="restartBtn">ver novamente ↻</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
